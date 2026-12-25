@@ -42,21 +42,17 @@ Coordinators, event managers, the media team and executive members, each with th
 </details>
 
 <details name="pages">
-<summary><picture><source media="(max-width: 600px)" srcset="docs/assets/page-contact-mobile.svg"><img src="docs/assets/page-contact.svg" width="100%" alt="Contact: write to the club without leaving the page"></picture></summary>
+<summary><picture><source media="(max-width: 600px)" srcset="docs/assets/page-contact-mobile.svg"><img src="docs/assets/page-contact.svg" width="100%" alt="Contact: pick a topic and the card changes colour"></picture></summary>
 
-Three boxes: name, email and message. If something goes wrong, the page says so and keeps what you typed.
+Pick what you're writing about. The club card is repainted in that colour, gets a new sticker, and leans towards your mouse. Write your message, and the page opens an email to the club with everything filled in. Nothing is sent until you press send yourself.
 
-<picture><img src="docs/assets/site-contact.jpg" width="100%" alt="The contact page, with boxes for name, email and message"></picture>
+The card also links to the club's WhatsApp group, Instagram, LinkedIn and map location.
 
-[Open the contact page](https://artisti-new.vercel.app/contact).
+<picture><img src="docs/assets/site-contact.jpg" width="100%" alt="The contact page, with a turquoise club card beside an email writer"></picture>
+
+[Open the contact page](https://artisti-new.vercel.app/contact). To change the topics or links, edit the lists at the top of [contact.js](src/pages/contact.js).
 
 </details>
-
-## Where a message goes
-
-<picture><source media="(max-width: 600px)" srcset="docs/assets/message-mobile.svg"><img src="docs/assets/message.svg" width="100%" alt="A message goes from the form, to the server that checks every box is filled, to the database that keeps it marked unread"></picture>
-
-The form sends the message to a small server, which also rejects badly formed email addresses and messages over 1,000 characters. The rest is saved in MongoDB as unread. There is no inbox screen yet, so the club reads messages in the database itself.
 
 ## Run it on your computer
 
@@ -69,50 +65,9 @@ npm install
 npm start
 ```
 
-The site opens at `http://localhost:3000`. Everything except the contact form works at this point.
+The site opens at `http://localhost:3000`. That's everything: no accounts, database or settings needed.
 
-<details>
-<summary><b>Turn on the contact form</b></summary>
-
-<br>
-
-You also need a MongoDB database, either on your computer or a free one from MongoDB Atlas.
-
-1. Create a file called `backend/.env` containing your own database address:
-
-   ```
-   MONGODB_URI=your-mongodb-address
-   ```
-
-   This file holds a password, so Git is set to ignore it. Never commit it.
-
-2. In a second terminal, start the server:
-
-   ```bash
-   cd backend
-   npm install
-   npm run dev
-   ```
-
-It runs on port 5000, where the site looks for it by default. If it can't reach the database, it prints the likely reasons and stops.
-
-</details>
-
-<details>
-<summary><b>Put it online</b></summary>
-
-<br>
-
-The site is hosted on Vercel and the contact server on Render.
-
-| Where | Setting | Value |
-|---|---|---|
-| Vercel | `REACT_APP_API_URL` | The server's address, ending in `/api` |
-| Render | `MONGODB_URI` | The database address |
-
-[render.yaml](render.yaml) describes the server. Add the real database address in Render's dashboard, not in that file.
-
-</details>
+Vercel puts each push to `main` online. It refuses to build code that has warnings, so clear any that `npm start` prints before you push.
 
 ## Find your way around
 
@@ -121,14 +76,13 @@ The site is hosted on Vercel and the contact server on Render.
 | [src/pages](src/pages) | The four pages and the sections of the home page |
 | [src/components](src/components) | The menu and footer |
 | [public/assets/artwork](public/assets/artwork) | The gallery's pictures |
-| [backend](backend) | The contact server |
+| [backend](backend) | An earlier contact form server, no longer used by the site |
 
-Built with React, React Router, Express and MongoDB.
+Built with React and React Router.
 
 ## Still to do
 
 - Make smaller copies of the artworks. Some are over 4 MB, which is slow on mobile data.
-- Give the club a page for reading messages.
 - Write real tests. The only one is the sample that comes with Create React App, and it doesn't match this site.
 
 ## Credits

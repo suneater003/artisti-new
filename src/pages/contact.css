@@ -1,140 +1,370 @@
-
-.contact-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.contact-page {
   min-height: 100vh;
-  background: #000; 
-  padding: 1rem;
+  box-sizing: border-box;
+  padding: 100px 24px 72px;
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+.contact-page *,
+.contact-page *::before {
   box-sizing: border-box;
 }
 
-
-.contact-container {
-  width: 100%;
-  max-width: 480px;
-  background: #202020;
-  padding: 2rem;
-  border-radius: 10px;
-  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
-}
-
-
-.contact-container h1 {
+.contact-title {
+  margin: 0 0 40px;
   text-align: center;
-  color: #fff;
-  margin-bottom: 1.5rem;
-  font-size: 1.8rem;
-  font-family: bodwars;
+  font-family: 'bodwars', sans-serif;
+  font-weight: normal;
+  font-size: clamp(2rem, 5vw, 3.2rem);
 }
 
-
-.form-group {
-  margin-bottom: 1.25rem;
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 520px);
+  justify-content: center;
+  align-items: center;
+  gap: 88px;
+  max-width: 1080px;
+  margin: 0 auto;
 }
 
+/* The club card */
+.club-card-stage {
+  perspective: 1100px;
+}
 
-.form-group label {
-  display: block;
-  margin-bottom: 0.5rem;
+.club-card {
+  position: relative;
+  min-height: 540px;
+  color: #000;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--turn-x, 0deg)) rotateY(var(--turn-y, 0deg));
+  transition: transform 0.25s ease-out;
+}
+
+.club-card::before {
+  content: '';
+  position: absolute;
+  inset: 24px 8px -26px;
+  background: var(--topic);
+  filter: blur(46px);
+  opacity: 0.42;
+  transform: translateZ(-60px);
+  transition: background 0.7s;
+}
+
+.club-card-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+/* New paint sweeps in with a torn edge when the topic changes */
+.club-card-paint {
+  position: absolute;
+  inset: 0 -14% 0 0;
+  background: var(--topic);
+  clip-path: polygon(0 0, 97% 0, 95% 5%, 98% 9%, 94% 15%, 97% 21%, 95% 26%, 99% 33%, 95% 39%, 97% 46%, 94% 52%, 98% 58%, 95% 64%, 99% 71%, 94% 77%, 97% 84%, 95% 90%, 98% 95%, 96% 100%, 0 100%);
+  animation: paint-in 0.7s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+@keyframes paint-in {
+  from { transform: translateX(-100%); }
+}
+
+.club-card-shine {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--shine-x, 25%) var(--shine-y, 0%), rgba(255, 255, 255, 0.6), transparent 55%);
+}
+
+.club-card-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 540px;
+  padding: 32px;
+  transform: translateZ(28px);
+}
+
+.club-card-name {
+  margin: 0 0 12px;
+  font-family: 'Kaher', sans-serif;
+  font-size: clamp(2.6rem, 11vw, 3.6rem);
+  line-height: 1;
+}
+
+.club-card-address {
+  margin: 0;
   font-weight: 600;
-  color: #e0e0e0;
+  line-height: 1.5;
 }
 
+.club-card-sticker {
+  position: absolute;
+  right: -44px;
+  top: 128px;
+  width: 218px;
+  height: 218px;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.35));
+  transform: translateZ(80px) rotate(8deg);
+  animation: stick-on 0.55s cubic-bezier(0.2, 1.5, 0.4, 1) backwards 0.25s;
+}
 
-.form-group input,
-.form-group textarea {
-  width: 95%;
-  padding: 0.9rem;
-  border: 1px solid #686868;
-  border-radius: 6px;
-  font-size: 1rem;
-  background: #2a2a2a;
+@keyframes stick-on {
+  from { opacity: 0; transform: translateZ(190px) rotate(-18deg) scale(1.35); }
+}
+
+.club-card-links {
+  display: grid;
+  gap: 4px;
+  width: max-content;
+  max-width: 100%;
+  margin: auto 0 20px -12px;
+  padding: 24px 0 0;
+  list-style: none;
+}
+
+.club-card-links a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 14px 0 12px;
+  border-radius: 4px;
+  color: #000;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.club-card-links a:hover {
+  background: #000;
+  color: var(--topic);
+}
+
+.club-card-email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 2px solid #000;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.club-card-email button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 4px;
+  background: #000;
   color: #fff;
-}
-
-
-.form-group textarea {
-  min-height: 120px;
-}
-
-
-button[type="submit"] {
-  background: #c21523;
-  color: #fff;
-  border: none;
-  padding: 0.9rem;
-  font-size: 1rem;
-  border-radius: 6px;
+  font: inherit;
   cursor: pointer;
-  transition: background 0.2s;
+}
+
+.club-card-email button:hover {
+  color: var(--topic);
+}
+
+.club-card-status {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.club-card-status:not(:empty) {
+  margin-top: 8px;
+}
+
+/* The email writer */
+.composer h2 {
+  margin: 0 0 24px;
+  font-size: 1.75rem;
+}
+
+.composer-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 24px;
+  padding: 0;
+  border: 0;
+}
+
+.composer-topics legend,
+.composer-label {
+  display: block;
+  margin-bottom: 10px;
+  padding: 0;
+  color: #d4d4d4;
+}
+
+.composer-topics label {
+  position: relative;
+  cursor: pointer;
+}
+
+.composer-topics input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.composer-topics span {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 2px solid var(--swatch);
+  border-radius: 4px;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+
+.composer-topics input:checked + span,
+.composer-topics label:hover span {
+  background: var(--swatch);
+  color: #000;
+}
+
+.composer textarea {
+  display: block;
   width: 100%;
+  padding: 16px;
+  border: 2px solid #5c5c5c;
+  border-radius: 4px;
+  background: #161616;
+  color: #fff;
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
 }
 
-button[type="submit"]:hover {
-  background: #3e8e41;
+.composer textarea::placeholder {
+  color: #a8a8a8;
 }
 
-button[type="submit"]:disabled {
-  background: #555;
+.composer textarea:focus {
+  border-color: var(--topic);
+  outline: none;
 }
 
-
-.success-message,
-.error-message {
-  padding: 1rem;
-  border-radius: 6px;
-  text-align: center;
-  margin-bottom: 1rem;
-  font-weight: 500;
+.composer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
 }
 
-.success-message {
-  background: rgba(223, 240, 216, 0.9);
-  color: #3c763d;
+.composer-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 2px solid var(--topic);
+  border-radius: 4px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.3s, border-color 0.3s, color 0.2s;
 }
 
-.error-message {
-  background: rgba(242, 222, 222, 0.9);
-  color: #a94442;
+.composer-open {
+  background: var(--topic);
+  color: #000;
 }
 
-/* Mobile responsiveness */
-@media (max-width: 480px) {
-  .contact-container {
-    padding: 1.25rem;
-    border-radius: 8px;
+.composer-gmail {
+  color: #fff;
+}
+
+.composer-open:hover {
+  background: #fff;
+  border-color: #fff;
+}
+
+.composer-gmail:hover {
+  background: var(--topic);
+  color: #000;
+}
+
+.composer-note {
+  max-width: 56ch;
+  margin: 16px 0 0;
+  color: #bdbdbd;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.contact-page a:focus-visible,
+.contact-page button:focus-visible,
+.composer-topics input:focus-visible + span {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.club-card a:focus-visible,
+.club-card button:focus-visible {
+  outline-color: #000;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 520px);
+    gap: 72px;
+  }
+}
+
+@media (max-width: 560px) {
+  .contact-page {
+    padding: 92px 16px 56px;
   }
 
-  .contact-container h1 {
-    font-size: 1.4rem;
+  .club-card-content {
+    padding: 24px;
   }
 
-  .form-group input,
-  .form-group textarea {
-    padding: 0.65rem;
-    font-size: 0.95rem;
+  .club-card-sticker {
+    right: -8px;
+    top: 150px;
+    width: 150px;
+    height: 150px;
   }
 
-  button[type="submit"] {
-    padding: 0.8rem;
-    font-size: 0.95rem;
+  .composer-actions a {
+    width: 100%;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .contact-container {
-    background: #1a1a1a;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+@media (prefers-reduced-motion: reduce) {
+  .club-card {
+    transform: none;
   }
 
-  .form-group input,
-  .form-group textarea {
-    background: #252525;
-    border-color: #444;
-  }
-
-  .form-group label {
-    color: #c0c0c0;
+  .club-card-paint,
+  .club-card-sticker {
+    animation: none;
   }
 }
