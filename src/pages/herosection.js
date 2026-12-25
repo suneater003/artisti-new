@@ -4,7 +4,6 @@ import heroImage from '../assets/hero1.jpg';
 
 const HeroSection = () => {
     const imageRef = useRef(null);
-    const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
 
     const blackRefs = {
       STATE: useRef(null),
@@ -40,14 +39,14 @@ const HeroSection = () => {
     };
   
     useEffect(() => {
-      const handleResize = () => {
-        setIsMobile(window.innerWidth < 768);
-        updateClipPaths();
-      };
-      
       updateClipPaths();
-      window.addEventListener('resize', handleResize);
-      return () => window.removeEventListener('resize', handleResize);
+      // Letter widths change once the title font arrives, so measure again then.
+      document.fonts?.load('bold 1em Kaher').then(updateClipPaths).catch(() => {});
+
+      window.addEventListener('resize', updateClipPaths);
+      return () => window.removeEventListener('resize', updateClipPaths);
+      // Runs once: the refs it reads never change.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
   
     useEffect(() => {

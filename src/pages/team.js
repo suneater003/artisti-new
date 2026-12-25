@@ -216,7 +216,7 @@ export default function Team() {
 
       <h3 className="word">Club Artisti 2024-25</h3>
       <div className="club-image-container">
-        <img className="club-img" src={teamImage} alt="Club Image" />
+        <img className="club-img" src={teamImage} alt="Club Artisti members, 2024-25" />
       </div>
     </div>
   );
