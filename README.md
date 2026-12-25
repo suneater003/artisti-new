@@ -76,7 +76,6 @@ Vercel puts each push to `main` online. It refuses to build code that has warnin
 | [src/pages](src/pages) | The four pages and the sections of the home page |
 | [src/components](src/components) | The menu and footer |
 | [public/assets/artwork](public/assets/artwork) | The gallery's pictures |
-| [backend](backend) | An earlier contact form server, no longer used by the site |
 
 Built with React and React Router.
 
