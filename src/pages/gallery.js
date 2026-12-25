@@ -35,7 +35,7 @@ const photos = [
   { src: "/assets/artwork/29.jpg", title: "Neha Sultan" },
   { src: "/assets/artwork/30.jpg", title: "Sagaraditya Hazarika" },
   { src: "/assets/artwork/31.jpg", title: "Thushara Shenoi" },
-  { src: "/assets/artwork/32.jpg", title: "Aditi Karmakar" },
+  { src: "/assets/artwork/32.JPG", title: "Aditi Karmakar" },
   { src: "/assets/artwork/33.jpg", title: "Rupsa Biswas" },
   { src: "/assets/artwork/34.jpg", title: "Shashank Kumar Saha" },
   { src: "/assets/artwork/35.jpg", title: "Shashank Kumar Saha" },
@@ -97,15 +97,6 @@ export default function MasonryGallery() {
     return () => {
       items.forEach((item) => observer.unobserve(item));
     };
-  }, []);
-
-  //  Force layout recalculation on resize
-  useEffect(() => {
-    const handleResize = () => {
-      window.dispatchEvent(new Event("resize"));
-    };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   return (
